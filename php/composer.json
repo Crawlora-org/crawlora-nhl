@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/nhl",
+  "description": "PHP client for Crawlora's hosted NHL API. Access team schedules, rosters, scores, standings, game summaries, and player statistics.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "nhl",
+    "nhl-api",
+    "nhl-scraper",
+    "nhl-data",
+    "nhl-team-schedules",
+    "nhl-rosters",
+    "nhl-scores",
+    "nhl-standings",
+    "nhl-game-summaries",
+    "nhl-player-statistics"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Nhl\\": "src/Crawlora/Nhl/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Nhl\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=nhl-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-nhl",
+    "docs": "https://github.com/Crawlora-org/crawlora-nhl/blob/main/php/README.md"
+  }
+}

@@ -1,0 +1,1835 @@
+{
+  "platform": "nhl",
+  "operationCount": 32,
+  "operationIds": [
+    "nhl-club-schedule",
+    "nhl-club-stats",
+    "nhl-club-stats-seasons",
+    "nhl-countries",
+    "nhl-draft-picks",
+    "nhl-draft-rankings",
+    "nhl-edge-goalie",
+    "nhl-edge-skater",
+    "nhl-edge-team",
+    "nhl-gamecenter-boxscore",
+    "nhl-gamecenter-landing",
+    "nhl-gamecenter-play-by-play",
+    "nhl-gamecenter-right-rail",
+    "nhl-gamecenter-shifts",
+    "nhl-gamecenter-story",
+    "nhl-leaders-goalies",
+    "nhl-leaders-skaters",
+    "nhl-player",
+    "nhl-player-game-log",
+    "nhl-players-search",
+    "nhl-playoff-bracket",
+    "nhl-prospects",
+    "nhl-roster",
+    "nhl-roster-seasons",
+    "nhl-schedule",
+    "nhl-scores",
+    "nhl-seasons",
+    "nhl-standings",
+    "nhl-standings-seasons",
+    "nhl-stats",
+    "nhl-stats-config",
+    "nhl-teams"
+  ],
+  "methods": {
+    "club_schedule": "nhl-club-schedule",
+    "club_stats": "nhl-club-stats",
+    "club_stats_seasons": "nhl-club-stats-seasons",
+    "countries": "nhl-countries",
+    "draft_picks": "nhl-draft-picks",
+    "draft_rankings": "nhl-draft-rankings",
+    "edge_goalie": "nhl-edge-goalie",
+    "edge_skater": "nhl-edge-skater",
+    "edge_team": "nhl-edge-team",
+    "gamecenter_boxscore": "nhl-gamecenter-boxscore",
+    "gamecenter_landing": "nhl-gamecenter-landing",
+    "gamecenter_play_by_play": "nhl-gamecenter-play-by-play",
+    "gamecenter_right_rail": "nhl-gamecenter-right-rail",
+    "gamecenter_shifts": "nhl-gamecenter-shifts",
+    "gamecenter_story": "nhl-gamecenter-story",
+    "leaders_goalies": "nhl-leaders-goalies",
+    "leaders_skaters": "nhl-leaders-skaters",
+    "player": "nhl-player",
+    "player_game_log": "nhl-player-game-log",
+    "players_search": "nhl-players-search",
+    "playoff_bracket": "nhl-playoff-bracket",
+    "prospects": "nhl-prospects",
+    "roster": "nhl-roster",
+    "roster_seasons": "nhl-roster-seasons",
+    "schedule": "nhl-schedule",
+    "scores": "nhl-scores",
+    "seasons": "nhl-seasons",
+    "standings": "nhl-standings",
+    "standings_seasons": "nhl-standings-seasons",
+    "stats": "nhl-stats",
+    "stats_config": "nhl-stats-config",
+    "teams": "nhl-teams"
+  },
+  "operations": {
+    "nhl-club-schedule": {
+      "id": "nhl-club-schedule",
+      "method": "GET",
+      "path": "/nhl/club-schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        },
+        {
+          "description": "8-digit season ID for the full season schedule; exclusive with month and week",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "Calendar month YYYY-MM or now; exclusive with season and week",
+          "in": "query",
+          "name": "month",
+          "type": "string",
+          "x-example": "2025-12"
+        },
+        {
+          "description": "Week start date YYYY-MM-DD or now; exclusive with season and month",
+          "in": "query",
+          "name": "week",
+          "type": "string",
+          "x-example": "2025-12-01"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-club-stats": {
+      "id": "nhl-club-stats",
+      "method": "GET",
+      "path": "/nhl/club-stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-club-stats-seasons": {
+      "id": "nhl-club-stats-seasons",
+      "method": "GET",
+      "path": "/nhl/club-stats/seasons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-countries": {
+      "id": "nhl-countries",
+      "method": "GET",
+      "path": "/nhl/countries",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-draft-picks": {
+      "id": "nhl-draft-picks",
+      "method": "GET",
+      "path": "/nhl/draft/picks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "round",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Draft year, 1979 onward",
+          "in": "query",
+          "name": "year",
+          "type": "string",
+          "x-example": "2025"
+        },
+        {
+          "description": "Round number from selectableRounds, or all (default); requires year",
+          "in": "query",
+          "name": "round",
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-draft-rankings": {
+      "id": "nhl-draft-rankings",
+      "method": "GET",
+      "path": "/nhl/draft/rankings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Draft year, 2008 onward",
+          "in": "query",
+          "name": "year",
+          "type": "string",
+          "x-example": "2026"
+        },
+        {
+          "description": "1 North American skaters (default), 2 international skaters, 3 North American goalies, 4 international goalies; requires year",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-edge-goalie": {
+      "id": "nhl-edge-goalie",
+      "method": "GET",
+      "path": "/nhl/edge/goalie",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "detail",
+            "comparison",
+            "5v5",
+            "shot-location",
+            "save-percentage"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7-digit NHL player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string",
+          "x-example": "8479361"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "description": "EDGE resource: detail (default), comparison, 5v5, shot-location or save-percentage",
+          "enum": [
+            "detail",
+            "comparison",
+            "5v5",
+            "shot-location",
+            "save-percentage"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-edge-skater": {
+      "id": "nhl-edge-skater",
+      "method": "GET",
+      "path": "/nhl/edge/skater",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "detail",
+            "comparison",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "zone-time",
+            "shot-location"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7-digit NHL player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string",
+          "x-example": "8478402"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "description": "EDGE resource: detail (default), comparison, shot-speed, skating-speed, skating-distance, zone-time or shot-location",
+          "enum": [
+            "detail",
+            "comparison",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "zone-time",
+            "shot-location"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-edge-team": {
+      "id": "nhl-edge-team",
+      "method": "GET",
+      "path": "/nhl/edge/team",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "detail",
+            "comparison",
+            "zone-time",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "shot-location"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric NHL team ID (nhl-teams id)",
+          "in": "query",
+          "name": "team_id",
+          "required": true,
+          "type": "string",
+          "x-example": "22"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "description": "EDGE resource: detail (default), comparison, zone-time, shot-speed, skating-speed, skating-distance or shot-location",
+          "enum": [
+            "detail",
+            "comparison",
+            "zone-time",
+            "shot-speed",
+            "skating-speed",
+            "skating-distance",
+            "shot-location"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-boxscore": {
+      "id": "nhl-gamecenter-boxscore",
+      "method": "GET",
+      "path": "/nhl/gamecenter/boxscore",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2026020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-landing": {
+      "id": "nhl-gamecenter-landing",
+      "method": "GET",
+      "path": "/nhl/gamecenter/landing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2026020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-play-by-play": {
+      "id": "nhl-gamecenter-play-by-play",
+      "method": "GET",
+      "path": "/nhl/gamecenter/play-by-play",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2026020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-right-rail": {
+      "id": "nhl-gamecenter-right-rail",
+      "method": "GET",
+      "path": "/nhl/gamecenter/right-rail",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2026020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-shifts": {
+      "id": "nhl-gamecenter-shifts",
+      "method": "GET",
+      "path": "/nhl/gamecenter/shifts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2026020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-gamecenter-story": {
+      "id": "nhl-gamecenter-story",
+      "method": "GET",
+      "path": "/nhl/gamecenter/story",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "game_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "10-digit NHL game ID",
+          "in": "query",
+          "name": "game_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2025020262"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-leaders-goalies": {
+      "id": "nhl-leaders-goalies",
+      "method": "GET",
+      "path": "/nhl/leaders/goalies",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "categories",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "goalsAgainstAverage",
+            "savePctg",
+            "shutouts",
+            "wins"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Leader categories; omit for all",
+          "in": "query",
+          "items": {
+            "enum": [
+              "goalsAgainstAverage",
+              "savePctg",
+              "shutouts",
+              "wins"
+            ],
+            "type": "string"
+          },
+          "name": "categories",
+          "type": "array"
+        },
+        {
+          "description": "Rows per category, 1-100 (upstream default 5)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-leaders-skaters": {
+      "id": "nhl-leaders-skaters",
+      "method": "GET",
+      "path": "/nhl/leaders/skaters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "categories",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "assists",
+            "faceoffLeaders",
+            "goals",
+            "goalsPp",
+            "goalsSh",
+            "penaltyMins",
+            "plusMinus",
+            "points",
+            "toi"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Leader categories; omit for all",
+          "in": "query",
+          "items": {
+            "enum": [
+              "assists",
+              "faceoffLeaders",
+              "goals",
+              "goalsPp",
+              "goalsSh",
+              "penaltyMins",
+              "plusMinus",
+              "points",
+              "toi"
+            ],
+            "type": "string"
+          },
+          "name": "categories",
+          "type": "array"
+        },
+        {
+          "description": "Rows per category, 1-100 (upstream default 5)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-player": {
+      "id": "nhl-player",
+      "method": "GET",
+      "path": "/nhl/player",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7-digit NHL player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string",
+          "x-example": "8478402"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-player-game-log": {
+      "id": "nhl-player-game-log",
+      "method": "GET",
+      "path": "/nhl/player/game-log",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "7-digit NHL player ID",
+          "in": "query",
+          "name": "player_id",
+          "required": true,
+          "type": "string",
+          "x-example": "8478402"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current season",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs; requires season",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-players-search": {
+      "id": "nhl-players-search",
+      "method": "GET",
+      "path": "/nhl/players/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "active",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Player name text",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "mcdavid"
+        },
+        {
+          "description": "Players to return, 1-100 (default 20)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "true for active players only, false for retired players only",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "active",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-playoff-bracket": {
+      "id": "nhl-playoff-bracket",
+      "method": "GET",
+      "path": "/nhl/playoff-bracket",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Four-digit year the playoffs end, 1918 onward",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "string",
+          "x-example": "2026"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-prospects": {
+      "id": "nhl-prospects",
+      "method": "GET",
+      "path": "/nhl/prospects",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-roster": {
+      "id": "nhl-roster",
+      "method": "GET",
+      "path": "/nhl/roster",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        },
+        {
+          "description": "8-digit season ID; defaults to the current roster",
+          "in": "query",
+          "name": "season",
+          "type": "string",
+          "x-example": "20252026"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-roster-seasons": {
+      "id": "nhl-roster-seasons",
+      "method": "GET",
+      "path": "/nhl/roster/seasons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "team",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter team tri-code",
+          "in": "query",
+          "name": "team",
+          "required": true,
+          "type": "string",
+          "x-example": "EDM"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-schedule": {
+      "id": "nhl-schedule",
+      "method": "GET",
+      "path": "/nhl/schedule",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "ISO date (YYYY-MM-DD); defaults to now",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-11-06"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-scores": {
+      "id": "nhl-scores",
+      "method": "GET",
+      "path": "/nhl/scores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "ISO date (YYYY-MM-DD); defaults to now",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-11-25"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-seasons": {
+      "id": "nhl-seasons",
+      "method": "GET",
+      "path": "/nhl/seasons",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-standings": {
+      "id": "nhl-standings",
+      "method": "GET",
+      "path": "/nhl/standings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "ISO date (YYYY-MM-DD); defaults to now",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-11-06"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-standings-seasons": {
+      "id": "nhl-standings-seasons",
+      "method": "GET",
+      "path": "/nhl/standings/seasons",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-stats": {
+      "id": "nhl-stats",
+      "method": "GET",
+      "path": "/nhl/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "entity",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "skater",
+            "goalie",
+            "team"
+          ]
+        },
+        {
+          "name": "report",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "report_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "season",
+            "game"
+          ]
+        },
+        {
+          "name": "aggregate",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "season_from",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "position",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "C",
+            "L",
+            "R",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "name": "nationality",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "shoots_catches",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "L",
+            "R"
+          ]
+        },
+        {
+          "name": "franchise_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "player_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rookie",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "active",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "home_road",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "H",
+            "R"
+          ]
+        },
+        {
+          "name": "opponent_franchise_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "decision",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "W",
+            "L",
+            "O"
+          ]
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "skater, goalie or team",
+          "enum": [
+            "skater",
+            "goalie",
+            "team"
+          ],
+          "in": "query",
+          "name": "entity",
+          "required": true,
+          "type": "string",
+          "x-example": "skater"
+        },
+        {
+          "description": "Report name from nhl-stats-config",
+          "in": "query",
+          "name": "report",
+          "required": true,
+          "type": "string",
+          "x-example": "summary"
+        },
+        {
+          "description": "season (default) or game rows",
+          "enum": [
+            "season",
+            "game"
+          ],
+          "in": "query",
+          "name": "report_type",
+          "type": "string"
+        },
+        {
+          "description": "Sum rows across the season range / games",
+          "in": "query",
+          "name": "aggregate",
+          "type": "boolean"
+        },
+        {
+          "description": "First 8-digit season ID",
+          "in": "query",
+          "name": "season_from",
+          "required": true,
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "Last 8-digit season ID; defaults to season_from",
+          "in": "query",
+          "name": "season_to",
+          "type": "string",
+          "x-example": "20252026"
+        },
+        {
+          "description": "2 regular season (default) or 3 playoffs",
+          "enum": [
+            "2",
+            "3"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "description": "Skater position; F = all forwards",
+          "enum": [
+            "C",
+            "L",
+            "R",
+            "D",
+            "F"
+          ],
+          "in": "query",
+          "name": "position",
+          "type": "string"
+        },
+        {
+          "description": "Three-letter nationality code (nhl-countries)",
+          "in": "query",
+          "name": "nationality",
+          "type": "string",
+          "x-example": "SWE"
+        },
+        {
+          "description": "Handedness",
+          "enum": [
+            "L",
+            "R"
+          ],
+          "in": "query",
+          "name": "shoots_catches",
+          "type": "string"
+        },
+        {
+          "description": "Franchise ID (nhl-teams franchiseId)",
+          "in": "query",
+          "name": "franchise_id",
+          "type": "string",
+          "x-example": "25"
+        },
+        {
+          "description": "Team ID (nhl-teams id)",
+          "in": "query",
+          "name": "team_id",
+          "type": "string",
+          "x-example": "22"
+        },
+        {
+          "description": "7-digit player ID",
+          "in": "query",
+          "name": "player_id",
+          "type": "string",
+          "x-example": "8478402"
+        },
+        {
+          "description": "Rookies only (skater, goalie)",
+          "in": "query",
+          "name": "rookie",
+          "type": "boolean"
+        },
+        {
+          "description": "Active players only (skater, goalie)",
+          "in": "query",
+          "name": "active",
+          "type": "boolean"
+        },
+        {
+          "description": "Home or road games (report_type=game)",
+          "enum": [
+            "H",
+            "R"
+          ],
+          "in": "query",
+          "name": "home_road",
+          "type": "string"
+        },
+        {
+          "description": "Opponent franchise ID (report_type=game)",
+          "in": "query",
+          "name": "opponent_franchise_id",
+          "type": "string",
+          "x-example": "10"
+        },
+        {
+          "description": "First game date YYYY-MM-DD (report_type=game)",
+          "in": "query",
+          "name": "date_from",
+          "type": "string",
+          "x-example": "2025-12-01"
+        },
+        {
+          "description": "Last game date YYYY-MM-DD, inclusive (report_type=game)",
+          "in": "query",
+          "name": "date_to",
+          "type": "string",
+          "x-example": "2025-12-31"
+        },
+        {
+          "description": "Goalie decision (goalie, report_type=game)",
+          "enum": [
+            "W",
+            "L",
+            "O"
+          ],
+          "in": "query",
+          "name": "decision",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Stat filter field,operator,value; operator eq, gt, gte, lt or lte",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "goals,gte,20"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Sort property or property,direction (asc or desc, default desc), up to 5",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "sort",
+          "type": "array",
+          "x-example": "points,desc"
+        },
+        {
+          "description": "Zero-based row offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Page size 1-100 (default 50)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-stats-config": {
+      "id": "nhl-stats-config",
+      "method": "GET",
+      "path": "/nhl/stats/config",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "nhl-teams": {
+      "id": "nhl-teams",
+      "method": "GET",
+      "path": "/nhl/teams",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
