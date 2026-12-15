@@ -1,0 +1,2318 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "nhl.GamecenterResponse": {
+      "additionalProperties": {},
+      "type": "object"
+    },
+    "nhl.ObjectResponse": {
+      "additionalProperties": {},
+      "type": "object"
+    },
+    "nhl.ScheduleResponse": {
+      "additionalProperties": {},
+      "type": "object"
+    },
+    "nhl.StandingsResponse": {
+      "additionalProperties": {},
+      "type": "object"
+    },
+    "nhl.arrayResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "nhl.gamecenterResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/nhl.GamecenterResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "nhl.objectResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/nhl.ObjectResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "nhl.rosterSeasonsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "nhl.scheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/nhl.ScheduleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "nhl.standingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/nhl.StandingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/nhl/club-schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's games with date, start time, venue, opponent, score and result as the source publishes them. Choose at most one view: season (a full season), month (YYYY-MM or now) or week (a start date or now); with none the current season is returned. Month and week views also return their previous and next navigation values.",
+        "operationId": "nhl-club-schedule",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          },
+          {
+            "description": "8-digit season ID for the full season schedule; exclusive with month and week",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "Calendar month YYYY-MM or now; exclusive with season and week",
+            "in": "query",
+            "name": "month",
+            "type": "string",
+            "x-example": "2025-12"
+          },
+          {
+            "description": "Week start date YYYY-MM-DD or now; exclusive with season and month",
+            "in": "query",
+            "name": "week",
+            "type": "string",
+            "x-example": "2025-12-01"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club schedule",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/club-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's skater and goalie statistics for a season and game type as the source publishes them: per player games played, goals, assists, points, plus/minus, penalty minutes, shots, time on ice, faceoffs and goalie save statistics, with the season, game type and club identity. Omitting season reads the current season; game_type requires season.",
+        "operationId": "nhl-club-stats",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club season statistics",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/club-stats/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the seasons and game types one club has statistics for, newest first, as the source publishes them, for example season 20252026 with game types 2 and 3. Use the returned season IDs and game types as the season and game_type inputs of nhl-club-stats.",
+        "operationId": "nhl-club-stats-seasons",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.arrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL club statistics seasons",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/countries": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the stats engine's country catalog ({data, total}): id, countryName, country3Code, iocCode, nationalityName, active flags and flag images. The three-letter codes are the value space of the nhl-stats nationality filter.",
+        "operationId": "nhl-countries",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL countries",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/draft/picks": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the selections of one NHL entry draft (round, pick, overall pick, team, player names, position, physicals, country and amateur club and league) plus the draftYears and selectableRounds value spaces. Omit year for the most recent draft.",
+        "operationId": "nhl-draft-picks",
+        "parameters": [
+          {
+            "description": "Draft year, 1979 onward",
+            "in": "query",
+            "name": "year",
+            "type": "string",
+            "x-example": "2025"
+          },
+          {
+            "description": "Round number from selectableRounds, or all (default); requires year",
+            "in": "query",
+            "name": "round",
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL draft picks",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/draft/rankings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an NHL Central Scouting prospect ranking list (midterm and final ranks, names, positions, physicals, birth details and amateur club and league) plus the draftYears and categories value spaces. Omit year and category for the current list.",
+        "operationId": "nhl-draft-rankings",
+        "parameters": [
+          {
+            "description": "Draft year, 2008 onward",
+            "in": "query",
+            "name": "year",
+            "type": "string",
+            "x-example": "2026"
+          },
+          {
+            "description": "1 North American skaters (default), 2 international skaters, 3 North American goalies, 4 international goalies; requires year",
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL draft rankings",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/edge/goalie": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one goalie's NHL EDGE detail for a season and game type: save and goals-against stats with league percentiles and the shot-location summary and detail, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404. The optional section parameter selects the combined detail (default), the percentile comparison or one metric section: 5v5 save percentage, shot location or save percentage.",
+        "operationId": "nhl-edge-goalie",
+        "parameters": [
+          {
+            "description": "7-digit NHL player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string",
+            "x-example": "8479361"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, 5v5, shot-location or save-percentage",
+            "enum": [
+              "detail",
+              "comparison",
+              "5v5",
+              "shot-location",
+              "save-percentage"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL EDGE goalie detail",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/edge/skater": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one skater's NHL EDGE puck and player tracking detail for a season and game type: top shot speed, skating speed and bursts, distance skated, shot-on-goal summary and location detail and zone time, each with league percentiles and averages, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404. The optional section parameter selects the combined detail (default), the percentile comparison or one metric section: shot speed, skating speed, skating distance, zone time or shot location.",
+        "operationId": "nhl-edge-skater",
+        "parameters": [
+          {
+            "description": "7-digit NHL player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string",
+            "x-example": "8478402"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, shot-speed, skating-speed, skating-distance, zone-time or shot-location",
+            "enum": [
+              "detail",
+              "comparison",
+              "shot-speed",
+              "skating-speed",
+              "skating-distance",
+              "zone-time",
+              "shot-location"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL EDGE skater detail",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/edge/team": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's NHL EDGE detail for a season and game type: shot speed, skating speed, distance skated, shot-on-goal summary and detail and zone time with league ranks and averages, plus seasonsWithEdgeStats. The optional section parameter selects the combined detail (default), the league comparison or one metric section: zone time, shot speed, skating speed, skating distance or shot location.",
+        "operationId": "nhl-edge-team",
+        "parameters": [
+          {
+            "description": "Numeric NHL team ID (nhl-teams id)",
+            "in": "query",
+            "name": "team_id",
+            "required": true,
+            "type": "string",
+            "x-example": "22"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "EDGE resource: detail (default), comparison, zone-time, shot-speed, skating-speed, skating-distance or shot-location",
+            "enum": [
+              "detail",
+              "comparison",
+              "zone-time",
+              "shot-speed",
+              "skating-speed",
+              "skating-distance",
+              "shot-location"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL EDGE team detail",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/boxscore": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the upstream gamecenter boxscore for one NHL game ID, preserving the source's team and player statistics.",
+        "operationId": "nhl-gamecenter-boxscore",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2026020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.gamecenterResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game boxscore",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/landing": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the gamecenter landing object for one game ID: venue, broadcasts, state, teams and, once played, the scoring and penalty summaries, three stars and shootout; a future game carries the matchup preview instead.",
+        "operationId": "nhl-gamecenter-landing",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2026020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game summary",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/play-by-play": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the upstream gamecenter play-by-play for one NHL game ID, preserving the source event sequence and team/player fields.",
+        "operationId": "nhl-gamecenter-play-by-play",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2026020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.gamecenterResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game play by play",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/right-rail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the gamecenter right-rail object for one game ID: the season series and series wins, game info (referees, linesmen, coaches, scratches), and either the linescore, shots by period, team game stats and game reports (played games) or the team season stats and last-10 records (future games).",
+        "operationId": "nhl-gamecenter-right-rail",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2026020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game matchup context",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/shifts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every shift of one game from the stats engine's shift chart ({data, total}): player ID and name, team, period, shift number, start and end time, duration, and the goal events the chart carries. A game without a chart returns an empty data list.",
+        "operationId": "nhl-gamecenter-shifts",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2026020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game shift chart",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/gamecenter/story": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the game story the NHL web recap pages are built from for one game: teams, venue, final score, period summaries, scoring and penalty summaries, three stars, shots, power-play and faceoff team statistics and the per-player boxscore lines, as the source publishes them.",
+        "operationId": "nhl-gamecenter-story",
+        "parameters": [
+          {
+            "description": "10-digit NHL game ID",
+            "in": "query",
+            "name": "game_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2025020262"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL game story",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/leaders/goalies": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns goalie stat leaders keyed by category (goalsAgainstAverage, savePctg, shutouts, wins) for a season and game type, or the current season when omitted.",
+        "operationId": "nhl-leaders-goalies",
+        "parameters": [
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Leader categories; omit for all",
+            "in": "query",
+            "items": {
+              "enum": [
+                "goalsAgainstAverage",
+                "savePctg",
+                "shutouts",
+                "wins"
+              ],
+              "type": "string"
+            },
+            "name": "categories",
+            "type": "array"
+          },
+          {
+            "description": "Rows per category, 1-100 (upstream default 5)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL goalie leaders",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/leaders/skaters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns skater stat leaders keyed by category (assists, faceoffLeaders, goals, goalsPp, goalsSh, penaltyMins, plusMinus, points, toi) for a season and game type, or the current season when omitted. Each row carries the player ID, names, number, headshot, team and value.",
+        "operationId": "nhl-leaders-skaters",
+        "parameters": [
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Leader categories; omit for all",
+            "in": "query",
+            "items": {
+              "enum": [
+                "assists",
+                "faceoffLeaders",
+                "goals",
+                "goalsPp",
+                "goalsSh",
+                "penaltyMins",
+                "plusMinus",
+                "points",
+                "toi"
+              ],
+              "type": "string"
+            },
+            "name": "categories",
+            "type": "array"
+          },
+          {
+            "description": "Rows per category, 1-100 (upstream default 5)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL skater leaders",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/player": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NHL player landing object for one player ID: names, team, position, physicals, birth details, draft details, badges, featured, career and per-season totals, the last five games, awards and the current team roster links, as the source publishes them.",
+        "operationId": "nhl-player",
+        "parameters": [
+          {
+            "description": "7-digit NHL player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string",
+            "x-example": "8478402"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL player",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/player/game-log": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one player's game-by-game log for a season and game type (skater or goalie columns as the source publishes them) plus playerStatsSeasons, the list of seasons and game types the player has logs for. Omitting season reads the current season; game_type requires season.",
+        "operationId": "nhl-player-game-log",
+        "parameters": [
+          {
+            "description": "7-digit NHL player ID",
+            "in": "query",
+            "name": "player_id",
+            "required": true,
+            "type": "string",
+            "x-example": "8478402"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current season",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs; requires season",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL player game log",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/players/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches NHL players by name text and returns matching players as the source publishes them: player ID, name, position, current and last team, last season, sweater number, height, weight, birth details and active flag. Use the returned player ID with nhl-player, nhl-player-game-log and the EDGE routes.",
+        "operationId": "nhl-players-search",
+        "parameters": [
+          {
+            "description": "Player name text",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "mcdavid"
+          },
+          {
+            "description": "Players to return, 1-100 (default 20)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "true for active players only, false for retired players only",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "active",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.arrayResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search NHL players by name",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/playoff-bracket": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the playoff bracket for the year the postseason ends: bracket logos and titles and every series with its letter, round, top and bottom seeds, wins and the winning and losing team IDs. A year whose playoffs have not started returns an empty series list.",
+        "operationId": "nhl-playoff-bracket",
+        "parameters": [
+          {
+            "description": "Four-digit year the playoffs end, 1918 onward",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "string",
+            "x-example": "2026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL playoff bracket",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/prospects": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one club's drafted prospects grouped into forwards, defensemen and goalies as the source publishes them: player ID, names, position, shoots or catches, height, weight, birth details, amateur club and league, draft details and headshot link.",
+        "operationId": "nhl-prospects",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL club prospects",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/roster": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a club's forwards, defensemen and goalies (player IDs, names, numbers, positions, physicals and birth details) for a season, or the current roster when season is omitted. Historic tri-codes work for their seasons; nhl-roster-seasons lists a club's seasons.",
+        "operationId": "nhl-roster",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          },
+          {
+            "description": "8-digit season ID; defaults to the current roster",
+            "in": "query",
+            "name": "season",
+            "type": "string",
+            "x-example": "20252026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL team roster",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/roster/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the source-ordered season IDs for which the club's roster resource exists (the season value space of nhl-roster for that team).",
+        "operationId": "nhl-roster-seasons",
+        "parameters": [
+          {
+            "description": "Three-letter team tri-code",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "EDM"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.rosterSeasonsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL team roster seasons",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NHL schedule resource for the requested ISO date. Omitting date uses the upstream `now` resource. The response preserves game IDs, game state, and source schedule structure.",
+        "operationId": "nhl-schedule",
+        "parameters": [
+          {
+            "description": "ISO date (YYYY-MM-DD); defaults to now",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-06"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.scheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL schedule",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/scores": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NHL daily scoreboard for an ISO date (the current day when omitted): the surrounding game week, odds partners, and every game with state, clock, teams, scores, shots on goal and the goals with scorers and assists.",
+        "operationId": "nhl-scores",
+        "parameters": [
+          {
+            "description": "ISO date (YYYY-MM-DD); defaults to now",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-25"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL scores",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NHL API's native season catalog without additional filtering or derived fields.",
+        "operationId": "nhl-seasons",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL seasons",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/standings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the NHL standings resource for the requested ISO date. Omitting date uses the upstream `now` resource. The response preserves NHL team IDs, standings fields, and source dates.",
+        "operationId": "nhl-standings",
+        "parameters": [
+          {
+            "description": "ISO date (YYYY-MM-DD); defaults to now",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-06"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.standingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get NHL standings",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/standings/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the standings configuration of every NHL season as the source publishes it: first and last standings date, whether conferences and divisions are used, the points format and the wildcard rule. Use it to see which dates are valid for nhl-standings in a given season.",
+        "operationId": "nhl-standings-seasons",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL standings seasons",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of an NHL.com stats table ({data, total}) for skaters, goalies or teams. The engine's filter expression is built only from validated parameters: season range, game type, player and team filters, game-row filters, numeric stat filters (field,operator,value) and sort columns, all checked against nhl-stats-config.",
+        "operationId": "nhl-stats",
+        "parameters": [
+          {
+            "description": "skater, goalie or team",
+            "enum": [
+              "skater",
+              "goalie",
+              "team"
+            ],
+            "in": "query",
+            "name": "entity",
+            "required": true,
+            "type": "string",
+            "x-example": "skater"
+          },
+          {
+            "description": "Report name from nhl-stats-config",
+            "in": "query",
+            "name": "report",
+            "required": true,
+            "type": "string",
+            "x-example": "summary"
+          },
+          {
+            "description": "season (default) or game rows",
+            "enum": [
+              "season",
+              "game"
+            ],
+            "in": "query",
+            "name": "report_type",
+            "type": "string"
+          },
+          {
+            "description": "Sum rows across the season range / games",
+            "in": "query",
+            "name": "aggregate",
+            "type": "boolean"
+          },
+          {
+            "description": "First 8-digit season ID",
+            "in": "query",
+            "name": "season_from",
+            "required": true,
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "Last 8-digit season ID; defaults to season_from",
+            "in": "query",
+            "name": "season_to",
+            "type": "string",
+            "x-example": "20252026"
+          },
+          {
+            "description": "2 regular season (default) or 3 playoffs",
+            "enum": [
+              "2",
+              "3"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "Skater position; F = all forwards",
+            "enum": [
+              "C",
+              "L",
+              "R",
+              "D",
+              "F"
+            ],
+            "in": "query",
+            "name": "position",
+            "type": "string"
+          },
+          {
+            "description": "Three-letter nationality code (nhl-countries)",
+            "in": "query",
+            "name": "nationality",
+            "type": "string",
+            "x-example": "SWE"
+          },
+          {
+            "description": "Handedness",
+            "enum": [
+              "L",
+              "R"
+            ],
+            "in": "query",
+            "name": "shoots_catches",
+            "type": "string"
+          },
+          {
+            "description": "Franchise ID (nhl-teams franchiseId)",
+            "in": "query",
+            "name": "franchise_id",
+            "type": "string",
+            "x-example": "25"
+          },
+          {
+            "description": "Team ID (nhl-teams id)",
+            "in": "query",
+            "name": "team_id",
+            "type": "string",
+            "x-example": "22"
+          },
+          {
+            "description": "7-digit player ID",
+            "in": "query",
+            "name": "player_id",
+            "type": "string",
+            "x-example": "8478402"
+          },
+          {
+            "description": "Rookies only (skater, goalie)",
+            "in": "query",
+            "name": "rookie",
+            "type": "boolean"
+          },
+          {
+            "description": "Active players only (skater, goalie)",
+            "in": "query",
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "description": "Home or road games (report_type=game)",
+            "enum": [
+              "H",
+              "R"
+            ],
+            "in": "query",
+            "name": "home_road",
+            "type": "string"
+          },
+          {
+            "description": "Opponent franchise ID (report_type=game)",
+            "in": "query",
+            "name": "opponent_franchise_id",
+            "type": "string",
+            "x-example": "10"
+          },
+          {
+            "description": "First game date YYYY-MM-DD (report_type=game)",
+            "in": "query",
+            "name": "date_from",
+            "type": "string",
+            "x-example": "2025-12-01"
+          },
+          {
+            "description": "Last game date YYYY-MM-DD, inclusive (report_type=game)",
+            "in": "query",
+            "name": "date_to",
+            "type": "string",
+            "x-example": "2025-12-31"
+          },
+          {
+            "description": "Goalie decision (goalie, report_type=game)",
+            "enum": [
+              "W",
+              "L",
+              "O"
+            ],
+            "in": "query",
+            "name": "decision",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Stat filter field,operator,value; operator eq, gt, gte, lt or lte",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "goals,gte,20"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Sort property or property,direction (asc or desc, default desc), up to 5",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "sort",
+            "type": "array",
+            "x-example": "points,desc"
+          },
+          {
+            "description": "Zero-based row offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Page size 1-100 (default 50)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Query NHL stats tables",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/stats/config": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the stats engine's own report catalog: for skaters (playerReportData), goalies (goalieReportData) and teams (teamReportData), every report name with its game and season column lists (displayItems = sortable columns, resultFilters = numeric filter fields, sortKeys = default sort). This is the value space of nhl-stats report, sort and filter.",
+        "operationId": "nhl-stats-config",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL stats reports",
+        "tags": [
+          "nhl"
+        ]
+      }
+    },
+    "/nhl/teams": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the stats engine's team catalog ({data, total}), current and historic: team id, franchiseId, fullName, leagueId, rawTricode and triCode. This is the value space for team tri-codes, team IDs and franchise IDs used by the other NHL routes.",
+        "operationId": "nhl-teams",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/nhl.objectResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List NHL teams",
+        "tags": [
+          "nhl"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "nhl"
+    }
+  ]
+}
